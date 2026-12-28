@@ -1,0 +1,64 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Python virtual environments
+venv/
+.venv/
+**/venv/
+**/.venv/
+
+# Python generated files
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies and build output
+node_modules/
+dist/
+frontend/.output/
+frontend/.next/
+frontend/.tanstack/
+
+# Cloud deployment and local state
+.wrangler/
+**/.wrangler/
+
+# Uploaded documents and temporary files
+uploads/
+tmp/
+*.log
+
+# Database files and backups
+*.dump
+*.backup
+*.sqlite
+*.sqlite3
+*.db
+
+# Local dependency-update backups
+*.before-*
+*.bak
+*.old
+*.tmp
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Internal development and report-generation files
+TENDERIQ_REPORT_INSTRUCTIONS.md
+structure.txt
+tenderiq_structure.txt
+
+# Generated audit and structure reports
+frontend/audit-report.json
+frontend/lovable_frontend_structure.txt
+
+# Local editor and AI development instructions
+frontend/AGENTS.md
