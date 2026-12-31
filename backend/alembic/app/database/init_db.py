@@ -1,9 +1,11 @@
 from app.database.base import Base
 from app.database.session import engine
-
-from app.models.company import Company
-from app.models.tender import Tender
-from app.models.tender_document import TenderDocument
+from app.models import (
+    Company,
+    Tender,
+    TenderDocument,
+    TenderAnalysis,
+)
 
 
 def init_db():

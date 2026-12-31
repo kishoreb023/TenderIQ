@@ -6,8 +6,12 @@ from sqlalchemy import pool
 from alembic import context
 
 from app.database.base import Base
-from app.models.tender import Tender
-from app.models.company import Company
+from app.models import (
+    Company,
+    Tender,
+    TenderDocument,
+    TenderAnalysis,
+)
 from app.config.settings import settings
 
 

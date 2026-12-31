@@ -181,7 +181,7 @@ alembic upgrade head
 ### 5. Start the Backend Server
 
 ```powershell
-uvicorn app.main:app --reload
+python -m uvicorn app.main:app --app-dir .\alembic --reload
 ```
 
 Backend API: http://127.0.0.1:8000

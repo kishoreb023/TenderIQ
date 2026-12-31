@@ -214,7 +214,23 @@ def validate_and_clean_analysis(parsed: dict, extracted_information: dict) -> di
     dates = parsed.get("important_dates") or {}
     eligibility = parsed.get("eligibility") or {}
     tech_reqs = parsed.get("technical_requirements") or {}
+    # Restore rule-based scope when AI scope is missing or empty
+    if not isinstance(tech_reqs, dict):
+        tech_reqs = {}
 
+    ai_scope = tech_reqs.get("scope_of_work")
+
+    if not isinstance(ai_scope, list) or not ai_scope:
+        extracted_scope = extracted_information.get("scope_of_work")
+
+        if isinstance(extracted_scope, str) and extracted_scope.strip():
+            tech_reqs["scope_of_work"] = [extracted_scope.strip()]
+        elif isinstance(extracted_scope, list):
+            tech_reqs["scope_of_work"] = [
+                str(item).strip()
+                for item in extracted_scope
+                if item and str(item).strip()
+            ]
     # ── 1. Tender Overview ──────────────────────────────────────────────────
     t_num = overview.get("tender_number")
     if is_garbage_value(t_num) or (t_num and str(t_num).strip().lower() in {"oring", "overview", "details", "section", "notice"}):

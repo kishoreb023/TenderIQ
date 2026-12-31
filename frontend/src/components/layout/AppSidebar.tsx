@@ -54,9 +54,12 @@ export function AppSidebar() {
     <Sidebar collapsible="icon" className="border-r border-border/40 bg-sidebar/80 backdrop-blur-xl">
       <SidebarHeader className="border-b border-sidebar-border/50 py-3">
         <Link to="/app" className="flex items-center gap-3 px-2 py-1.5 transition-all hover:opacity-90">
-          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-brand text-primary-foreground cyan-glow">
-            <Sparkles className="size-4.5 text-cyan-950 font-bold" />
-          </span>
+          <img
+            src="/tenderiq-logo.png"
+            alt="TenderIQ Logo"
+            className="size-9 shrink-0 rounded-xl object-contain"
+          />
+
           {!collapsed && (
             <span className="min-w-0">
               <span className="block truncate text-sm font-bold tracking-tight text-sidebar-foreground">
